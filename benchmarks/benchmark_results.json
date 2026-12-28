@@ -1,0 +1,238 @@
+{
+  "benchmark": "NumIntegrity-Bench-20",
+  "total_cases": 20,
+  "exact_passed": 20,
+  "accuracy": 1.0,
+  "anomaly_precision": 1.0,
+  "anomaly_recall": 1.0,
+  "authentic_fpr": 0.0,
+  "elapsed_sec": 0.14,
+  "cases": [
+    {
+      "id": "B01_genuine_lognormal",
+      "category": "Authentic (Benford + Terminal)",
+      "expected": [
+        "NORMAL"
+      ],
+      "observed": "NORMAL",
+      "risk_score": 0,
+      "passed": true,
+      "summary": "All applicable statistical checks passed across 180 numeric measurements."
+    },
+    {
+      "id": "B02_genuine_narrow_temp",
+      "category": "Authentic (Narrow Scale Gate)",
+      "expected": [
+        "NORMAL"
+      ],
+      "observed": "NORMAL",
+      "risk_score": 0,
+      "passed": true,
+      "summary": "All applicable statistical checks passed across 90 numeric measurements."
+    },
+    {
+      "id": "B03_genuine_monotonic_dose",
+      "category": "Authentic (Monotonic Curve Guard)",
+      "expected": [
+        "NORMAL"
+      ],
+      "observed": "NORMAL",
+      "risk_score": 0,
+      "passed": true,
+      "summary": "All applicable statistical checks passed across 64 numeric measurements."
+    },
+    {
+      "id": "B04_genuine_rct_baseline",
+      "category": "Authentic (RCT Table 1 Baseline)",
+      "expected": [
+        "NORMAL"
+      ],
+      "observed": "NORMAL",
+      "risk_score": 0,
+      "passed": true,
+      "summary": "All applicable statistical checks passed across 32 numeric measurements."
+    },
+    {
+      "id": "B05_genuine_integer_scores",
+      "category": "Authentic (GRIM/GRIMMER Valid)",
+      "expected": [
+        "NORMAL"
+      ],
+      "observed": "NORMAL",
+      "risk_score": 0,
+      "passed": true,
+      "summary": "All applicable statistical checks passed across 32 numeric measurements."
+    },
+    {
+      "id": "B06_genuine_noisy_prose",
+      "category": "Authentic (Noise Filter + statcheck)",
+      "expected": [
+        "NORMAL"
+      ],
+      "observed": "NORMAL",
+      "risk_score": 0,
+      "passed": true,
+      "summary": "All applicable statistical checks passed across 48 numeric measurements."
+    },
+    {
+      "id": "B07_benign_05_rounding",
+      "category": "Benign Rounding (0/5 Heaping)",
+      "expected": [
+        "ROUNDING_BIAS"
+      ],
+      "observed": "ROUNDING_BIAS",
+      "risk_score": 15,
+      "passed": true,
+      "summary": "[0/5 Rounding] Terminal digits heap on 0 and 5 (46.7% vs expected 20.0%, p=4.876e-11), while the remaining 8 digits are consistent with unif"
+    },
+    {
+      "id": "B08_human_terminal_bias",
+      "category": "Anomaly (Terminal Digit Bias)",
+      "expected": [
+        "HIGH_ANOMALY",
+        "SUSPICIOUS"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 42,
+      "passed": true,
+      "summary": "[Terminal Digit] Severe terminal-digit non-uniformity (chi2=73.22, exact MC p=0.0003332, entropy=0.822; digits {2,3,7,8}=81.6%, {0,5}=2.0%)."
+    },
+    {
+      "id": "B09_benford_uniform_fake",
+      "category": "Anomaly (Benford + Mantissa Arc)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 38,
+      "passed": true,
+      "summary": "[Benford's Law] Strong Benford nonconformity on multi-scale data (2.90 decades): 1st-digit MAD=0.0597 (NONCONFORMITY, p=0.0003332), Mantissa"
+    },
+    {
+      "id": "B10_gambler_fallacy_seq",
+      "category": "Anomaly (Sequence / Gambler Fallacy)",
+      "expected": [
+        "HIGH_ANOMALY",
+        "SUSPICIOUS"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 36,
+      "passed": true,
+      "summary": "[Sequence Randomness] Strong sequence randomness anomaly (ADJACENT_REPEAT_AVOIDANCE, EXCESSIVE_ALTERNATION, POKER_EXCESS_ALL_DISTINCT, GAP_U"
+    },
+    {
+      "id": "B11_poker_excess_distinct",
+      "category": "Anomaly (Poker All-Distinct Bias)",
+      "expected": [
+        "HIGH_ANOMALY",
+        "SUSPICIOUS"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 36,
+      "passed": true,
+      "summary": "[Sequence Randomness] Strong sequence randomness anomaly (ADJACENT_REPEAT_AVOIDANCE, POKER_EXCESS_ALL_DISTINCT): runs Z=+0.21 (p=0.8375), up"
+    },
+    {
+      "id": "B12_exact_column_clone",
+      "category": "Anomaly (Exact Column Clone)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 84,
+      "passed": true,
+      "summary": "[Sequence Randomness] Strong sequence randomness anomaly (STICKY_REPEAT_STREAKS): runs Z=-0.66 (p=0.5094), up-down Z=+1.55, adj-repeat=37.1%"
+    },
+    {
+      "id": "B13_constant_shift_clone",
+      "category": "Anomaly (Constant-Shift Clone)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 48,
+      "passed": true,
+      "summary": "[Duplicates/Clones] Detected 1 column clone/shift alert(s) and 0 multi-decimal repeated value cluster(s) (dup rate=0.0%)."
+    },
+    {
+      "id": "B14_scaled_column_clone",
+      "category": "Anomaly (Linear-Scaled Clone)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 48,
+      "passed": true,
+      "summary": "[Duplicates/Clones] Detected 1 column clone/shift alert(s) and 0 multi-decimal repeated value cluster(s) (dup rate=0.0%)."
+    },
+    {
+      "id": "B15_uniform_cv_papermill",
+      "category": "Anomaly (Paper-Mill Uniform CV)",
+      "expected": [
+        "HIGH_ANOMALY",
+        "SUSPICIOUS"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 42,
+      "passed": true,
+      "summary": "[Mean±SD / GRIM] Artificially uniform CV across 12 groups (median CV=8.0%, rel-SD=1.02%)."
+    },
+    {
+      "id": "B16_grim_impossible",
+      "category": "Anomaly (GRIM Granularity)",
+      "expected": [
+        "HIGH_ANOMALY",
+        "SUSPICIOUS"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 42,
+      "passed": true,
+      "summary": "[Mean±SD / GRIM] GRIM failures: 6/6 means impossible for integer scores at given N."
+    },
+    {
+      "id": "B17_grimmer_impossible_sd",
+      "category": "Anomaly (GRIMMER Variance)",
+      "expected": [
+        "HIGH_ANOMALY",
+        "SUSPICIOUS"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 42,
+      "passed": true,
+      "summary": "[Mean±SD / GRIM] GRIMMER failures: 4/4 SDs inconsistent with integer variance parity/granularity."
+    },
+    {
+      "id": "B18_carlisle_too_similar",
+      "category": "Anomaly (Carlisle Too-Similar RCT)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 92,
+      "passed": true,
+      "summary": "[Terminal Digit] Severe terminal-digit non-uniformity (chi2=110.00, exact MC p=0.0003332, entropy=0.452; digits {2,3,7,8}=25.0%, {0,5}=50.0%"
+    },
+    {
+      "id": "B19_statcheck_decision_err",
+      "category": "Anomaly (statcheck NHST Error)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 42,
+      "passed": true,
+      "summary": "[statcheck NHST] statcheck-style NHST audit found 2 gross decision error(s) (recomputed p crosses 0.05) out of 2 test(s)."
+    },
+    {
+      "id": "B20_mixed_docx_manuscript",
+      "category": "End-to-End DOCX (Isolate Bad Table)",
+      "expected": [
+        "HIGH_ANOMALY"
+      ],
+      "observed": "HIGH_ANOMALY",
+      "risk_score": 84,
+      "passed": true,
+      "summary": "Table 1=NORMAL, Table 2=HIGH_ANOMALY"
+    }
+  ]
+}

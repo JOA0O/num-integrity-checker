@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+num_audit_*/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

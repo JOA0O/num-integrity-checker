@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Inter, Arial, sans-serif; fill: #0F2942; }
+      .sub { font: 400 12px 'Segoe UI', Inter, Arial, sans-serif; fill: #64748B; }
+      .boxTitle { font: 700 13px 'Segoe UI', Inter, Arial, sans-serif; fill: #0F2942; }
+      .boxTitleWhite { font: 700 13px 'Segoe UI', Inter, Arial, sans-serif; fill: #FFFFFF; }
+      .boxBody { font: 400 11px 'Segoe UI', Inter, Arial, sans-serif; fill: #334155; }
+      .boxBodyWhite { font: 400 11px 'Segoe UI', Inter, Arial, sans-serif; fill: #E2E8F0; }
+      .mono { font: 600 10.5px 'JetBrains Mono', Consolas, monospace; fill: #059669; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="420" rx="14" fill="url(#bg)" stroke="#CBD5E1"/>
+  <text x="28" y="36" class="title">NumIntegrity Checker — Six-Engine Academic Number Forensics Architecture</text>
+  <text x="28" y="56" class="sub">100% Offline Local Pipeline · Anti-False-Positive Scientific Guards · NumIntegrity-Bench-20: 100% (0% Authentic FPR)</text>
+
+  <!-- Stage 1: Inputs -->
+  <rect x="28" y="84" width="180" height="288" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="28" y="84" width="180" height="34" rx="10" fill="#0F2942"/>
+  <text x="118" y="106" text-anchor="middle" class="boxTitleWhite">1. Multi-Format Inputs</text>
+  <text x="42" y="142" class="boxTitle">Manuscripts</text>
+  <text x="42" y="160" class="boxBody">• PDF (1/2-col + Tables)</text>
+  <text x="42" y="177" class="boxBody">• Word (.docx Tables/Text)</text>
+  <text x="42" y="206" class="boxTitle">Data &amp; Spreadsheets</text>
+  <text x="42" y="224" class="boxBody">• Excel (.xlsx format-aware)</text>
+  <text x="42" y="241" class="boxBody">• CSV / TSV / Markdown</text>
+  <text x="42" y="270" class="boxTitle">Instant Self-Test</text>
+  <text x="42" y="288" class="boxBody">• Paste Column / Mean±SD</text>
+  <text x="42" y="305" class="boxBody">• 5 Built-in Demo Presets</text>
+  <text x="42" y="348" class="mono">Trailing Zeros Preserved</text>
+
+  <line x1="208" y1="228" x2="244" y2="228" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 2: Scientific Extractor & Noise Filter -->
+  <rect x="248" y="84" width="210" height="288" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="248" y="84" width="210" height="34" rx="10" fill="#1E40AF"/>
+  <text x="353" y="106" text-anchor="middle" class="boxTitleWhite">2. Context Extractor</text>
+  <text x="262" y="142" class="boxTitle">Structured Parsing</text>
+  <text x="262" y="160" class="boxBody">• Per-Table / Per-Sheet Units</text>
+  <text x="262" y="177" class="boxBody">• Mean ± SD / SEM + n-Hint</text>
+  <text x="262" y="194" class="boxBody">• Baseline Table 1 Detection</text>
+  <text x="262" y="211" class="boxBody">• NHST t/F/χ²/r Expressions</text>
+  <text x="262" y="240" class="boxTitle">Auditable Noise Filter</text>
+  <text x="262" y="258" class="boxBody">• Strips References Section</text>
+  <text x="262" y="275" class="boxBody">• Years, [Citations], DOIs</text>
+  <text x="262" y="292" class="boxBody">• Fe3O4 / IL-6 / CD8 / Fig. 2</text>
+  <text x="262" y="309" class="boxBody">• 37°C / 24h / pH 7.4 Guard</text>
+  <text x="262" y="348" class="mono">Full Exclusion Audit Log</text>
+
+  <line x1="458" y1="228" x2="494" y2="228" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 3: 6 Forensic Engines -->
+  <rect x="498" y="84" width="356" height="288" rx="10" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.6"/>
+  <rect x="498" y="84" width="356" height="34" rx="10" fill="#0F2942"/>
+  <text x="676" y="106" text-anchor="middle" class="boxTitleWhite">3. Six-Engine Statistical Forensics Suite</text>
+
+  <rect x="512" y="130" width="160" height="70" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="522" y="148" class="boxTitle">E1. Terminal Digits</text>
+  <text x="522" y="164" class="boxBody">MC Exact χ² · Entropy</text>
+  <text x="522" y="179" class="boxBody">0/5 Rounding Separation</text>
+  <text x="522" y="193" class="mono">Mosimann / Bolland</text>
+
+  <rect x="682" y="130" width="160" height="70" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="692" y="148" class="boxTitle">E2. Benford + Arc</text>
+  <text x="692" y="164" class="boxBody">1st/2nd/10-99 · Scale Gate</text>
+  <text x="692" y="179" class="boxBody">Mantissa Arc L² · Kuiper</text>
+  <text x="692" y="193" class="mono">benford.analysis / Nigrini</text>
+
+  <rect x="512" y="210" width="160" height="70" rx="7" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="522" y="228" class="boxTitle">E3. Sequence Suite</text>
+  <text x="522" y="244" class="boxBody">Runs · Up-Down · Poker</text>
+  <text x="522" y="259" class="boxBody">Gap CV · Repeat Avoid</text>
+  <text x="522" y="273" class="mono">NIST 800-22 / Knuth</text>
+
+  <rect x="682" y="210" width="160" height="70" rx="7" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="692" y="228" class="boxTitle">E4. Clone &amp; Shift</text>
+  <text x="692" y="244" class="boxBody">Birthday-Paradox Dup</text>
+  <text x="692" y="259" class="boxBody">Exact / +c / ×k Clones</text>
+  <text x="692" y="273" class="mono">Paper-Mill Forensics</text>
+
+  <rect x="512" y="290" width="160" height="70" rx="7" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="522" y="308" class="boxTitle">E5. CV &amp; GRIM(MER)</text>
+  <text x="522" y="324" class="boxBody">Uniform CV · Dup SD</text>
+  <text x="522" y="339" class="boxBody">Integer Mean &amp; SD Parity</text>
+  <text x="522" y="353" class="mono">scrutiny / scrutipy</text>
+
+  <rect x="682" y="290" width="160" height="70" rx="7" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="692" y="308" class="boxTitle">E6. Carlisle + NHST</text>
+  <text x="692" y="324" class="boxBody">Baseline Too-Similar Z</text>
+  <text x="692" y="339" class="boxBody">statcheck p + Caliper</text>
+  <text x="692" y="353" class="mono">Carlisle / statcheck</text>
+
+  <line x1="854" y1="228" x2="890" y2="228" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 4: Deliverables -->
+  <rect x="894" y="84" width="198" height="288" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+  <rect x="894" y="84" width="198" height="34" rx="10" fill="#059669"/>
+  <text x="993" y="106" text-anchor="middle" class="boxTitleWhite">4. Verdicts &amp; Outputs</text>
+  <text x="908" y="142" class="boxTitle">5-Level Verdicts + FDR</text>
+  <text x="908" y="160" class="boxBody">• HIGH_ANOMALY / Risk</text>
+  <text x="908" y="177" class="boxBody">• SUSPICIOUS</text>
+  <text x="908" y="194" class="boxBody">• ROUNDING_BIAS (0/5)</text>
+  <text x="908" y="211" class="boxBody">• NORMAL / LOW SAMPLE</text>
+  <text x="908" y="242" class="boxTitle">Deliverables &amp; UI</text>
+  <text x="908" y="260" class="boxBody">• 5-Sheet Excel (.xlsx)</text>
+  <text x="908" y="277" class="boxBody">• Illustrated Word (.docx)</text>
+  <text x="908" y="294" class="boxBody">• High-DPI PNG Charts</text>
+  <text x="908" y="311" class="boxBody">• Win11 Fluent Desktop UI</text>
+  <text x="908" y="328" class="boxBody">• CLI &amp; Standalone EXE</text>
+  <text x="908" y="354" class="mono">Non-Accusatory Guidance</text>
+</svg>
