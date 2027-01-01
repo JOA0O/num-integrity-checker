@@ -84,6 +84,7 @@ def _ensure_safe_stdio() -> Path:
 
 APP_LOG_PATH = _ensure_safe_stdio()
 
+from desktop_state import DesktopState
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.serving import make_server
 
@@ -144,45 +145,19 @@ DEFAULT_SETTINGS: dict[str, Any] = {
 }
 
 
-def load_settings() -> dict[str, Any]:
-    data = dict(DEFAULT_SETTINGS)
-    if CONFIG_PATH.exists():
-        try:
-            loaded = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                data.update({k: loaded[k] for k in DEFAULT_SETTINGS if k in loaded})
-        except Exception:
-            pass
-    return data
+_store = DesktopState(CONFIG_PATH, HISTORY_PATH, DEFAULT_SETTINGS)
+load_settings = _store.load_settings
+load_history = _store.load_history
 
 
-def save_settings(payload: dict[str, Any]) -> dict[str, Any]:
-    cur = load_settings()
-    for k in DEFAULT_SETTINGS:
-        if k in payload:
-            cur[k] = payload[k]
+def _normalize_settings(cur: dict[str, Any]) -> None:
     if cur.get("sensitivity") not in ("relaxed", "standard", "strict"):
         cur["sensitivity"] = "standard"
     cur["n_sim"] = max(500, min(20000, int(cur.get("n_sim") or 4000)))
-    CONFIG_PATH.write_text(json.dumps(cur, ensure_ascii=False, indent=2), encoding="utf-8")
-    return cur
 
 
-def load_history() -> list[dict[str, Any]]:
-    if HISTORY_PATH.exists():
-        try:
-            items = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
-            if isinstance(items, list):
-                return items[:50]
-        except Exception:
-            pass
-    return []
-
-
-def append_history(entry: dict[str, Any]) -> None:
-    items = load_history()
-    items.insert(0, entry)
-    HISTORY_PATH.write_text(json.dumps(items[:50], ensure_ascii=False, indent=2), encoding="utf-8")
+def save_settings(payload: dict[str, Any]) -> dict[str, Any]:
+    return _store.save_settings(payload, _normalize_settings)
 
 
 def _build_presets() -> list[dict[str, Any]]:
@@ -520,20 +495,23 @@ def create_app(state: BackendState) -> Flask:
                 }
                 result["outputs"] = outputs
                 s = result["summary"]
-                append_history({
-                    "id": jid,
-                    "timestamp": s["generated_at"],
-                    "input_name": target.name,
-                    "input_path": str(target),
-                    "total_docs": s["total_docs"],
-                    "total_units": s["total_units"],
-                    "total_numbers": s["total_numbers"],
-                    "HIGH_ANOMALY": s["HIGH_ANOMALY"],
-                    "SUSPICIOUS": s["SUSPICIOUS"],
-                    "ROUNDING_BIAS": s["ROUNDING_BIAS"],
-                    "NORMAL": s["NORMAL"],
-                    "outputs": outputs,
-                })
+                try:
+                    _store.append_history({
+                        "id": jid,
+                        "timestamp": s["generated_at"],
+                        "input_name": target.name,
+                        "input_path": str(target),
+                        "total_docs": s["total_docs"],
+                        "total_units": s["total_units"],
+                        "total_numbers": s["total_numbers"],
+                        "HIGH_ANOMALY": s["HIGH_ANOMALY"],
+                        "SUSPICIOUS": s["SUSPICIOUS"],
+                        "ROUNDING_BIAS": s["ROUNDING_BIAS"],
+                        "NORMAL": s["NORMAL"],
+                        "outputs": outputs,
+                    })
+                except (OSError, ValueError, TypeError) as exc:
+                    state.log_job(jid, f"[Warning] Reports saved, but history was not updated: {exc}")
                 state.log_job(jid, f"All deliverables saved to: {out_dir}")
                 state.finish_job(jid, result, outputs)
             except Exception as exc:
