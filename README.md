@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" />
   <a href="docs/BENCHMARK.en.md"><img src="https://img.shields.io/badge/Bench--20_Accuracy-100%25_(20%2F20)-2E7D32?style=flat-square" alt="Benchmark 100%" /></a>
   <a href="docs/BENCHMARK.en.md"><img src="https://img.shields.io/badge/Authentic_FPR-0.0%25-059669?style=flat-square" alt="FPR 0%" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.1-475569?style=flat-square" alt="License: MITNC-1.1" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0284C7?style=flat-square" alt="License: MIT" /></a>
 </p>
 
 ---
@@ -102,4 +102,4 @@ python check_digits.py --paste "12.34 15.67 18.23 ..."
 
 ## License
 
-Released under the **[MIT + No Capture License (MITNC-1.1)](LICENSE)** — Copyright © 2026 JOA0O.
+Released under the **[MIT License](LICENSE)** — Copyright © 2026–2027 JOA0O.
